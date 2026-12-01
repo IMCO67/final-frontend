@@ -1,0 +1,4 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+.MuiTableCell-root { border-bottom: 1px solid #dedede; }
+.MuiTableHead-root .MuiTableCell-root { color: #222; }
