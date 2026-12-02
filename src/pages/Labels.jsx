@@ -8,7 +8,7 @@ import DownloadIcon from '@mui/icons-material/Download'
 import DataTable from '../components/DataTable'
 import { useData } from '../context/DataContext'
 import { apiDownloadExcel, apiFetch } from '../services/api'
-import { LabelDialog, simulatePrint } from './labelUtils'
+import { LabelDialog, printLabelPdf } from './labelUtils'
 
 export default function Labels() {
   const { labels, refreshLabels, refreshOrders } = useData()
@@ -23,12 +23,21 @@ export default function Labels() {
   }
 
   const handleReprint = async row => {
+    const printWindow = window.open('', '_blank')
+
     try {
-      await apiFetch(`/etiquetas/${row._id}/reimprimir`, { method: 'POST' })
-      simulatePrint(row)
+      const res = await apiFetch(`/etiquetas/${row._id}/reimprimir`, {
+        method: 'POST',
+      })
+
+      const etiqueta = res.etiqueta || row
+
+      printLabelPdf(etiqueta, printWindow)
+
       setSeverity('success')
-      setNotice('Etiqueta impresa y registrada en bitácora.')
+      setNotice('Reimpresión registrada. Se abrió el PDF para imprimir.')
     } catch (err) {
+      printWindow?.close()
       setSeverity('error')
       setNotice(err.message)
     }
@@ -45,7 +54,9 @@ export default function Labels() {
           piezas: next.piezas,
         }),
       })
+
       await Promise.all([refreshLabels(), refreshOrders()])
+
       setSelected(null)
       setSeverity('success')
       setNotice('Etiqueta actualizada.')
@@ -57,8 +68,12 @@ export default function Labels() {
 
   const handleDelete = async row => {
     try {
-      await apiFetch(`/etiquetas/${row._id}`, { method: 'DELETE' })
+      await apiFetch(`/etiquetas/${row._id}`, {
+        method: 'DELETE',
+      })
+
       await Promise.all([refreshLabels(), refreshOrders()])
+
       setSeverity('success')
       setNotice('Etiqueta eliminada.')
     } catch (err) {
@@ -85,26 +100,58 @@ export default function Labels() {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
         <Typography variant="h5">Etiquetas</Typography>
-        <Button startIcon={<DownloadIcon />} onClick={() => apiDownloadExcel('/etiquetas/exportar', 'etiquetas_bic.xlsx')}>
+
+        <Button
+          startIcon={<DownloadIcon />}
+          onClick={() =>
+            apiDownloadExcel('/etiquetas/exportar', 'etiquetas_bic.xlsx')
+          }
+        >
           Exportar Excel
         </Button>
       </Box>
+
       <DataTable
         title="ETIQUETAS"
         rows={rows}
         columns={columns}
         actions={r => (
           <>
-            <IconButton onClick={() => handleReprint(r)}><PrintIcon /></IconButton>
-            <IconButton color="primary" onClick={() => open(r, 'edit')}><EditIcon /></IconButton>
-            <IconButton onClick={() => open(r, 'view')}><VisibilityIcon /></IconButton>
-            <IconButton color="error" onClick={() => handleDelete(r)}><DeleteIcon /></IconButton>
+            <IconButton onClick={() => handleReprint(r)}>
+              <PrintIcon />
+            </IconButton>
+
+            <IconButton color="primary" onClick={() => open(r, 'edit')}>
+              <EditIcon />
+            </IconButton>
+
+            <IconButton onClick={() => open(r, 'view')}>
+              <VisibilityIcon />
+            </IconButton>
+
+            <IconButton color="error" onClick={() => handleDelete(r)}>
+              <DeleteIcon />
+            </IconButton>
           </>
         )}
       />
-      <LabelDialog open={!!selected} mode={mode} label={selected} onClose={() => setSelected(null)} onSave={handleSave} />
-      <Snackbar open={!!notice} autoHideDuration={3000} onClose={() => setNotice('')}>
-        <Alert severity={severity} onClose={() => setNotice('')}>{notice}</Alert>
+
+      <LabelDialog
+        open={!!selected}
+        mode={mode}
+        label={selected}
+        onClose={() => setSelected(null)}
+        onSave={handleSave}
+      />
+
+      <Snackbar
+        open={!!notice}
+        autoHideDuration={3000}
+        onClose={() => setNotice('')}
+      >
+        <Alert severity={severity} onClose={() => setNotice('')}>
+          {notice}
+        </Alert>
       </Snackbar>
     </Box>
   )
