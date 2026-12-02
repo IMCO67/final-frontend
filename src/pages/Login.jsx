@@ -15,17 +15,21 @@ export default function Login() {
   const { login, loginGoogle } = useAuth()
   const navigate = useNavigate()
 
+  
   const submit = async e => {
     e.preventDefault()
     setError('')
     setLoading(true)
 
-    const ok = await login(number.trim(), password)
+    const result = await login(number.trim(), password)
 
     setLoading(false)
 
-    if (ok) navigate('/')
-    else setError('Número de empleado o contraseña incorrectos.')
+    if (result.ok) {
+      navigate('/')
+    } else {
+      setError(result.error)
+    }
   }
 
   const handleGoogleLogin = async () => {

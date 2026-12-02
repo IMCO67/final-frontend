@@ -14,6 +14,7 @@ export function AuthProvider({ children }) {
     }
   })
 
+  
   const login = async (numero_empleado, password) => {
     try {
       const data = await apiFetch('/auth/login', {
@@ -32,9 +33,15 @@ export function AuthProvider({ children }) {
       localStorage.setItem('bic-user', JSON.stringify(session))
       localStorage.setItem('bic-token', data.token)
 
-      return true
-    } catch {
-      return false
+      return { ok: true }
+    } 
+    catch (error) {
+      console.error('Error en login:', error)
+
+      return {
+        ok: false,
+        error: error.message || 'Error al iniciar sesión',
+      }
     }
   }
 

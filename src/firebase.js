@@ -3,13 +3,13 @@ import { initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider } from 'firebase/auth'
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDN0Pu5MIqzyZlpbmi_Od-0nXoDxfAQChY",
-  authDomain: "control-de-etiquetas-bic.firebaseapp.com",
-  projectId: "control-de-etiquetas-bic",
-  storageBucket: "control-de-etiquetas-bic.firebasestorage.app",
-  messagingSenderId: "116930722673",
-  appId: "1:116930722673:web:354a8b3f92c1565e1b54d0"
-}
+  apiKey: "AIzaSyDRcTSBDW-AfB_3iEuBhWR55pcWF4zyQAI",
+  authDomain: "sistema-bic-fcb34.firebaseapp.com",
+  projectId: "sistema-bic-fcb34",
+  storageBucket: "sistema-bic-fcb34.firebasestorage.app",
+  messagingSenderId: "855424988330",
+  appId: "1:855424988330:web:f9420aecc0367fe7018cd3"
+};
 
 const app = initializeApp(firebaseConfig)
 
