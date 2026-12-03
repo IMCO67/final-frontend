@@ -2,9 +2,9 @@
 
 Aplicación web desarrollada en **React + Vite** para la gestión integral de pedidos, control de etiquetas de producción por caja, bitácora de auditoría y reportes de turno para planta.
 
-- **Aplicación en producción:** [https://hornian.jorgeup.fun](https://hornian.jorgeup.fun)
-- **API en producción:** `https://hornian.jorgeup.fun/api`
-- **Repositorio Backend:** `https://github.com/IMCO67/final-backend`
+- **Enlace a Backend:** https://hornian-be.jorgeup.fun
+- **Aplicación Web (Enlace a Frontend):** https://hornian-fe.jorgeup.fun
+- **Repositorio Frontend:** https://github.com/IMCO67/final-frontend
 
 ---
 
@@ -28,7 +28,7 @@ El sistema cuenta con dos roles precargados en la base de datos para evaluar los
 - **Enrutamiento:** React Router DOM v6
 - **Autenticación:** JWT (Bearer Token) + Firebase Authentication (Google Sign-In)
 - **Exportación y Documentos:** `jsPDF` (impresión de etiquetas) y `xlsx` (manejo de hojas de cálculo)
-- **Despliegue:** AWS EC2 + Nginx (SPA routing y proxy inverso) + Cloudflare (HTTPS/SSL)
+- **Despliegue:** Dos instancias AWS EC2 (instancia reutilizada con `jwilder/nginx-proxy` y contenedor `hornian-fe` para el frontend; instancia dedicada para el backend) + Cloudflare (HTTPS/SSL)
 
 ---
 
@@ -37,7 +37,7 @@ El sistema cuenta con dos roles precargados en la base de datos para evaluar los
 1. **Autenticación Dual:** Inicio de sesión por número de empleado/contraseña y acceso federado con Google.
 2. **Dashboard Administrativo:** Indicadores globales de producción, avance de pedidos y conteo de etiquetas.
 3. **Gestión de Empleados:** Alta, edición, consulta y baja de personal con asignación de turno (`Matutino`, `Vespertino`, `Nocturno`) y rol (`Administrador`, `Operador`).
-4. **Gestión e Importación de Pedidos:** Carga masiva de pedidos desde archivos Excel (`.xlsx`) con cálculo automático de cajas y seguimiento de estatus (`no iniciada`, `progreso`, `terminado`).
+4. **Gestión e Importación de Pedidos:** Carga masiva de pedidos desde archivos de hoja de cálculo (`.xlsx`) con cálculo automático de cajas y seguimiento de estatus (`no iniciada`, `progreso`, `terminado`).
 5. **Control de Etiquetas y Auditoría:** Generación de etiquetas por caja con prevención de duplicados, reimpresión con motivo registrado, reportes de turno y exportación a Excel.
 
 ---
@@ -51,27 +51,5 @@ El sistema cuenta con dos roles precargados en la base de datos para evaluar los
 ### Pasos
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/IMCO67/final-frontend.git
+   git clone [https://github.com/IMCO67/final-frontend.git](https://github.com/IMCO67/final-frontend.git)
    cd final-frontend
-   ```
-2. Instalar dependencias:
-   ```bash
-   npm install
-   ```
-3. Configurar variables de entorno en la raíz del proyecto:
-   - Crear `.env.development` para desarrollo local:
-     ```env
-     VITE_API_URL=http://localhost:8000/api
-     ```
-   - Crear `.env.production` para compilación de producción:
-     ```env
-     VITE_API_URL=https://hornian.jorgeup.fun/api
-     ```
-4. Iniciar servidor de desarrollo:
-   ```bash
-   npm run dev
-   ```
-5. Para generar el paquete de producción (`dist/`):
-   ```bash
-   npm run build
-   ```
